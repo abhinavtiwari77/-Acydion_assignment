@@ -1,7 +1,5 @@
 import { motion } from "framer-motion";
 import { useRef } from "react";
-import { useReducedMotion } from "../hooks/useReducedMotion";
-
 const ease = [0.19, 1, 0.22, 1] as const;
 const barCount = 12;
 
@@ -31,7 +29,6 @@ function SubtleWaveform() {
 
 export function FinalCTA() {
   const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
 
   return (
     <section

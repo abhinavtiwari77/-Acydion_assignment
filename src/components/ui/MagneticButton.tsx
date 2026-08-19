@@ -51,29 +51,32 @@ export function MagneticButton({
     y.set(0);
   };
 
-  const props = {
-    // @ts-expect-error — dynamic ref
-    ref,
+  const commonProps = {
     className,
     onMouseMove: handleMove,
     onMouseLeave: handleLeave,
     "data-cursor": dataCursor,
     id,
-    style: { x: springX, y: springY },
-    ...(Tag === "a" ? { href } : { onClick, disabled }),
+    style: { x: springX, y: springY } as any,
   };
 
+  const inner = (
+    <motion.span style={{ x: innerX, y: innerY, display: "flex", alignItems: "center", gap: "inherit" }}>
+      {children}
+    </motion.span>
+  );
+
+  if (Tag === "a") {
+    return (
+      <motion.a href={href} {...commonProps} ref={ref as any}>
+        {inner}
+      </motion.a>
+    );
+  }
+
   return (
-    // @ts-expect-error — motion polymorphic
-    <motion.button
-      {...props}
-      as={Tag}
-    >
-      <motion.span
-        style={{ x: innerX, y: innerY, display: "flex", alignItems: "center", gap: "inherit" }}
-      >
-        {children}
-      </motion.span>
+    <motion.button onClick={onClick} disabled={disabled} {...commonProps} ref={ref as any}>
+      {inner}
     </motion.button>
   );
 }
