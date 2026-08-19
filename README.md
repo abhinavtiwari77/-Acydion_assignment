@@ -76,5 +76,3 @@ The homepage contains a hidden Easter egg! If you enter the classic **Konami Cod
 Press these keys in order: `↑` `↑` `↓` `↓` `←` `→` `←` `→` `B` `A`
 
 ![Easter Egg Triggered](./public/easter-egg.png)
-
-*(Note: Save the screenshot you took as `easter-egg.png` inside the `public/` folder so it renders above!)*
